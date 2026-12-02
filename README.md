@@ -37,6 +37,8 @@ Las pruebas de navegador cubren la navegación por teclado, el indicador de foco
 
 Ejecuta `npm run geo:import` para descargar y conciliar los límites sin conexión a la base. Con `npm run geo:import -- --stage`, define antes `DATABASE_URL_INGEST` en el entorno del proceso con un login del rol de ingesta. Ese comando solo guarda borradores. Consulta [las migraciones y la prueba PostGIS](docs/DATABASE.md).
 
+La licencia vectorial de CartografiaBase 9/10 no está confirmada. Ejecuta la descarga solo en un entorno aislado para verificación; no uses `--stage` con bases compartidas o de producción ni publiques esos polígonos. La alternativa catastral CC BY 4.0 requiere aún validar vigencia, clasificación institucional y códigos antes de importarla. Véase el estado y la evidencia en [fuentes de datos](docs/DATA_SOURCES.md).
+
 ## Antes de desplegar en Vercel
 
 Los pushes a Git tienen desactivado el despliegue automático mediante vercel.json. Cuando esté lista la configuración de producción, el despliegue será un paso explícito.
