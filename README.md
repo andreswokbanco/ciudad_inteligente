@@ -59,7 +59,7 @@ El smoke test también comprueba las cabeceras públicas de seguridad en una pá
 Las rutas `/robots.txt` y `/sitemap.xml` facilitan el descubrimiento público de las páginas locales y de las fichas de ciudad. Se sirven con caché compartida de 300 segundos en navegador y 86.400 segundos en CDN, sin variables ni consultas de base de datos.
 La prueba de humo verifica sus tipos de contenido y que cada URL del sitemap sea absoluta, pertenezca al mismo origen y no apunte a una ruta de API.
 
-La cobertura de barrios y veredas depende de validar la licencia vectorial. El [plan original](PLAN.md) registra la ampliación de cobertura y los indicadores adicionales pendientes.
+El paquete local de referencia incluye 21 límites: 16 comunas y 5 corregimientos, derivados del producto DANE–Medellín de 2020 con licencia CC BY-SA 4.0; no incluye límites de barrios ni veredas. OSM no ha acreditado cobertura completa y las alternativas catastrales siguen pendientes de validación de vigencia, clasificación y códigos. La API solo suma otros polígonos habilitados para publicación y con licencia registrada; el mapa cuenta los resultados recibidos y señala los tipos sin límites. Consulta el [catálogo de fuentes](docs/DATA_SOURCES.md); el [plan original](PLAN.md) conserva los criterios para ampliar la cartografía.
 
 Si se incorpora Neon a la publicación:
 

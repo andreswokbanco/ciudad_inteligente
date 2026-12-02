@@ -28,7 +28,7 @@ export function buildPublicCatalog(): PublicCatalog {
       {
         id: "population",
         name: "Proyección poblacional de comunas y corregimientos",
-        coverage: "Medellín · 16 comunas y 5 corregimientos",
+        coverage: "Medellín · 16 comunas y 5 corregimientos; no incluye límites de barrios ni veredas",
         licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
         sourceUrl: "https://www.medellin.gov.co/giscatalogacion/srv/api/records/ec0cb4a3-5774-4eb3-8cd4-d0b4ec1c6682",
         records: populationReference.features.length,

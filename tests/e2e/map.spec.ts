@@ -123,6 +123,12 @@ test("ofrece las proyecciones oficiales aunque no haya conexión a Neon", async 
   const { features } = await response.json() as TerritoryCollection;
   expect(features).toHaveLength(21);
   await page.goto("/mapa");
+  const coverage = page.getByRole("region", { name: "Cobertura de límites territoriales" });
+  await expect(coverage).toContainText("Comuna: 16");
+  await expect(coverage).toContainText("Corregimiento: 5");
+  await expect(coverage).toContainText("Barrio: 0");
+  await expect(coverage).toContainText("Vereda: 0");
+  await expect(coverage).toContainText("Sin límites publicados para Barrio y Vereda.");
   await page.getByRole("button", { name: "Popular", exact: true }).click();
   const detail = page.getByRole("region", { name: "Ficha territorial" });
   await detail.getByLabel("Año de proyección").selectOption("2026");

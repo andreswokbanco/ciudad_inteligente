@@ -14,6 +14,8 @@ it("describe los conjuntos públicos disponibles sin credenciales ni Neon", () =
     "amenities",
   ]);
   expect(catalog.datasets.find((item) => item.id === "population")?.records).toBe(21);
+  expect(catalog.datasets.find((item) => item.id === "population")?.coverage)
+    .toContain("no incluye límites de barrios ni veredas");
   expect(catalog.datasets.find((item) => item.id === "municipal-security")?.records).toBe(147);
   expect(catalog.datasets.find((item) => item.id === "medellin-noise")?.records).toBe(271);
   expect(catalog.datasets.find((item) => item.id === "transport")?.records).toBe(47);

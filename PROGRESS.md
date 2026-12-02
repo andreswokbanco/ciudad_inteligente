@@ -152,3 +152,7 @@ Pasaron las siete pruebas focalizadas, ESLint para la ruta y el test, TypeScript
 Las respuestas temporalmente no disponibles del servicio reciben caché pública de 60 segundos en navegador y 300 segundos en CDN. Esto reduce reintentos iguales durante una interrupción sin cambiar la retención de resultados completos ni consultar Neon.
 
 Pasaron las siete pruebas focalizadas, ESLint, TypeScript y el build de producción.
+
+## Transparencia de cobertura territorial
+
+Se revisaron las fuentes y evidencias existentes para no publicar geometrías de barrios o veredas sin cobertura, clasificación y vigencia comprobables. El conjunto DANE–Medellín de 2020 ofrece 21 límites de referencia (16 comunas y 5 corregimientos) bajo CC BY-SA 4.0; la consulta limitada de OSM no acreditó cobertura completa y la alternativa catastral CC BY 4.0 conserva los gaps documentados en `docs/DATA_SOURCES.md`. No se importó geometría nueva. /mapa ahora cuenta los límites disponibles por tipo y señala explícitamente los tipos sin límites publicados; el catálogo, README y limitaciones reflejan el alcance. F2-03/F3-01 siguen bloqueadas para barrios y veredas hasta completar la validación.
