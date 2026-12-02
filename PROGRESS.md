@@ -160,3 +160,7 @@ Se revisaron las fuentes y evidencias existentes para no publicar geometrías de
 ## Catálogo público estático
 
 La API pública de `/api/catalog` quedó marcada como estática porque construye únicamente el inventario local incluido en la aplicación. Así puede servirse desde páginas estáticas y CDN sin ejecutar una función por visita, conserva caché de 300 segundos en navegador y 86.400 segundos compartida y no activa Neon ni credenciales. La prueba unitaria verifica tanto el modo estático como los TTL públicos.
+
+## Cobertura del humo público
+
+El smoke de publicación ahora verifica las cabeceras públicas de seguridad y la ausencia de `X-Powered-By` también en `/api/catalog`, además de la página principal y `/api/territories`. Esta comprobación protege que las rutas públicas locales conservan el mismo aislamiento y caché sin requerir Neon ni desplegar una versión de producción.
