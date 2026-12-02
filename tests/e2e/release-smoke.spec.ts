@@ -15,6 +15,16 @@ test("la versión pública conserva las cabeceras de seguridad en páginas y API
   }
 });
 
+test("las páginas públicas usan caché larga compatible con el plan gratuito", { tag: "@release-smoke" }, async ({ request }) => {
+  for (const path of ["/", "/mapa", "/zonas", "/comparador", "/seguridad", "/ruido", "/costo-de-vida", "/ciudades", "/datos"]) {
+    const response = await request.get(path);
+    await expect(response).toBeOK();
+    expect(response.headers()["cache-control"]).toContain("max-age=300");
+    expect(response.headers()["cache-control"]).toContain("s-maxage=86400");
+    expect(response.headers()["cache-control"]).toContain("stale-while-revalidate=86400");
+  }
+});
+
 test("la versión pública ofrece robots y un sitemap cacheables", { tag: "@release-smoke" }, async ({ request }) => {
   const robotsResponse = await request.get("/robots.txt");
   await expect(robotsResponse).toBeOK();
