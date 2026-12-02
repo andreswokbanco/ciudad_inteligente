@@ -168,3 +168,7 @@ El smoke de publicación ahora verifica las cabeceras públicas de seguridad y l
 ## Caché compartida de páginas públicas
 
 Las rutas públicas principales conservan caché de navegador por 300 segundos y caché compartida por 86.400 segundos, con revalidación obsoleta por otros 86.400 segundos. Los recursos siguen siendo locales o verifican licencias antes de mostrarse; esta configuración reduce función/transferencia sin consultar Neon ni solicitar claves nuevas. Una prueba de humo verifica la cabecera en inicio, mapa, directorios, comparador, seguridad, ruido, costo de vida, ciudades y datos.
+
+## Cobertura de fichas de ciudad
+
+El smoke de publicación incluye ahora todas las rutas `/ciudades/<slug>` generadas desde el catálogo local. Cada ficha debe responder correctamente y conservar caché pública de navegador, CDN y revalidación obsoleta, sin hacer solicitudes externas ni requerir credenciales. Esto amplía F9-01 sin habilitar datos territoriales ni servicios no validados.

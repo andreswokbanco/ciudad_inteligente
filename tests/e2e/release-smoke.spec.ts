@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { populationMetadata, sourceLicense, type TerritoryCollection } from "../../src/config/map";
+import { additionalCities } from "../../src/config/cities";
 
 test("la versión pública conserva las cabeceras de seguridad en páginas y API", { tag: "@release-smoke" }, async ({ request }) => {
   for (const path of ["/", "/api/territories", "/api/catalog"]) {
@@ -19,6 +20,17 @@ test("las páginas públicas usan caché larga compatible con el plan gratuito",
   for (const path of ["/", "/mapa", "/zonas", "/comparador", "/seguridad", "/ruido", "/costo-de-vida", "/ciudades", "/datos"]) {
     const response = await request.get(path);
     await expect(response).toBeOK();
+    expect(response.headers()["cache-control"]).toContain("max-age=300");
+    expect(response.headers()["cache-control"]).toContain("s-maxage=86400");
+    expect(response.headers()["cache-control"]).toContain("stale-while-revalidate=86400");
+  }
+});
+
+test("las fichas de ciudad generadas están disponibles y cacheadas", { tag: "@release-smoke" }, async ({ request }) => {
+  expect(additionalCities.length).toBeGreaterThan(0);
+  for (const { slug } of additionalCities) {
+    const response = await request.get("/ciudades/" + slug);
+    await expect(response, "/ciudades/" + slug).toBeOK();
     expect(response.headers()["cache-control"]).toContain("max-age=300");
     expect(response.headers()["cache-control"]).toContain("s-maxage=86400");
     expect(response.headers()["cache-control"]).toContain("stale-while-revalidate=86400");
