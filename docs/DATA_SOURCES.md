@@ -67,6 +67,8 @@ Crédito: Distrito Especial de Ciencia, Tecnología e Innovación de Medellín -
 
 Es una serie de referencia del contrato de 2020. La Alcaldía también publica [proyecciones actualizadas en 2025](https://www.medellin.gov.co/es/centro-documental/proyecciones-poblacion-viviendas-y-hogares/). No se mezclan revisiones ni se extrapolan valores a barrios o veredas. Esta licencia cubre el producto poblacional vectorial y deja pendiente la verificación de las geometrías del otro servicio.
 
+El paquete local de referencia incluye únicamente estas 21 geometrías de comunas y corregimientos. No incluye barrios ni veredas: la muestra de OSM no verificó su cobertura completa, y las capas catastrales, aunque tienen licencia CC BY 4.0 verificable, aún no superan las verificaciones de vigencia, clasificación territorial y conciliación de códigos descritas arriba. La API puede sumar límites ya habilitados para publicación y con licencia registrada; la interfaz cuenta lo que realmente recibe y señala los tipos que no aparecen, sin presentar su ausencia como cobertura completa.
+
 ## Consolidado anual de seguridad municipal
 
 El [consolidado SISC de MEData](https://medata.app.medellin.gov.co/node/16668) respondió HTTP 200 con los 147 registros de sus siete conductas entre 2003 y 2023. La ficha identifica la cobertura municipal, periodicidad anual y [licencia CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). El archivo src/data/security-annual.json deriva del CSV por selección, renombre y orden de campos. Se comparte con la misma licencia. Crédito al Sistema de Información para la Seguridad y la Convivencia (SISC), Secretaría de Seguridad y Convivencia de la Alcaldía de Medellín.

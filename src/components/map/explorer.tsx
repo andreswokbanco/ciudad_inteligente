@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CopyPageLink } from "@/components/copy-page-link";
 import { matchesTerritory, resolvePopulationYear, territoryKinds, type TerritoryCollection, type TerritoryKind } from "@/config/map";
@@ -86,6 +87,15 @@ export default function Explorer() {
       .filter(({ properties }) => properties.kind === kind && matchesTerritory(properties, query))
       .toSorted((a, b) => a.properties.name.localeCompare(b.properties.name, "es-CO")),
   }), [data, kind, query]);
+  const coverage = useMemo(() => {
+    const counts = new Map<TerritoryKind, number>(kinds.map((value) => [value, 0]));
+    for (const feature of data.features) {
+      const featureKind = feature.properties.kind;
+      counts.set(featureKind, (counts.get(featureKind) ?? 0) + 1);
+    }
+    return counts;
+  }, [data]);
+  const unavailableKinds = kinds.filter((value) => coverage.get(value) === 0);
   const current = selected && visible.features.includes(selected) ? selected : undefined;
 
   function selectZone(feature: TerritoryFeature) {
@@ -149,6 +159,25 @@ export default function Explorer() {
             visible.features.length === 0 ? (query.trim() ? "No hay territorios que coincidan con la búsqueda." : "No hay límites publicados para este tipo de territorio.") :
             visible.features.length === 1 ? "1 territorio" : new Intl.NumberFormat("es-CO").format(visible.features.length) + " territorios"}
         </p>
+        {status === "ready" && (
+          <section aria-label="Cobertura de límites territoriales" className="rounded-lg bg-stone-50 p-3 text-sm">
+            <h2 className="font-semibold text-emerald-950">Cobertura de límites</h2>
+            <ul className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1">
+              {kinds.map((value) => (
+                <li key={value}>{territoryKinds[value]}: {coverage.get(value) ?? 0}</li>
+              ))}
+            </ul>
+            {unavailableKinds.length > 0 && (
+              <p className="mt-2 text-stone-700">
+                Sin límites publicados para {unavailableKinds.map((value) => territoryKinds[value]).join(" y ")}.
+              </p>
+            )}
+            <p className="mt-2 text-stone-700">
+              Solo se muestran límites habilitados para publicación y con licencia registrada. Consulta{" "}
+              <Link href="/datos" className="font-semibold underline underline-offset-2">fuentes y licencias</Link>.
+            </p>
+          </section>
+        )}
         {current && <TerritorySummary feature={current} year={projectionYear} onYearChange={changeProjectionYear} transport={transport}
           noiseNeighborhood={noiseNeighborhood} onNoiseNeighborhoodChange={changeNoiseNeighborhood} />}
         <CopyPageLink key={JSON.stringify([kind, query, projectionYear, selected && zoneKey(selected), noiseNeighborhood])}
