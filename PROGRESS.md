@@ -172,3 +172,7 @@ Las rutas públicas principales conservan caché de navegador por 300 segundos y
 ## Cobertura de fichas de ciudad
 
 El smoke de publicación incluye ahora todas las rutas `/ciudades/<slug>` generadas desde el catálogo local. Cada ficha debe responder correctamente y conservar caché pública de navegador, CDN y revalidación obsoleta, sin hacer solicitudes externas ni requerir credenciales. Esto amplía F9-01 sin habilitar datos territoriales ni servicios no validados.
+
+## Prerenderizado de datos públicos locales
+
+Las páginas de ciudades, fichas de ciudad, costo de vida, seguridad y ruido quedaron marcadas como estáticas. Construyen sus vistas exclusivamente desde datos locales incluidos en la aplicación y no requieren Neon ni claves. El prerenderizado reduce ejecuciones y transferencia en Vercel, mientras las respuestas conservan caché pública y seguridad global.

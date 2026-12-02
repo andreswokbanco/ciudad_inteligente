@@ -6,6 +6,7 @@ import { cityInflation } from "@/data/city-inflation";
 import { CityDirectory } from "./city-directory";
 
 export const metadata = { title: "Ciudades de Colombia" };
+export const dynamic = "force-static";
 const directory = cities.map(({ slug, name, department }) => ({
   slug,
   name,

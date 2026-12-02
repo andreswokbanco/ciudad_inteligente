@@ -13,3 +13,11 @@ export const publicPagePaths = [
   "/ciudades/:path*",
   "/datos",
 ] as const;
+
+export const publicStaticPagePaths = [
+  "/ciudades",
+  "/ciudades/:slug",
+  "/costo-de-vida",
+  "/seguridad",
+  "/ruido",
+] as const;

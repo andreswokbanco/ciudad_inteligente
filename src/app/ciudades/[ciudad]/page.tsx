@@ -11,6 +11,7 @@ import { CityMapPanel } from "../city-map-panel";
 type CityPageProps = { params: Promise<{ ciudad: string }> };
 
 export const dynamicParams = false;
+export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return additionalCities.map(({ slug }) => ({ ciudad: slug }));

@@ -4,6 +4,7 @@ import security from "@/data/security-annual.json";
 import { SecurityExplorer } from "./security-explorer";
 
 export const metadata = { title: "Seguridad en Medellín" };
+export const dynamic = "force-static";
 
 export default function SecurityPage() {
   const latestYear = Math.max(...security.map(({ year }) => year));

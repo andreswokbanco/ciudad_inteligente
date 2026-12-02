@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { publicPageCacheControl, publicPagePaths } from "../../src/lib/public-cache";
+import { publicPageCacheControl, publicPagePaths, publicStaticPagePaths } from "../../src/lib/public-cache";
 
 it("cachea las páginas públicas sin activar Neon", () => {
   expect(publicPageCacheControl).toBe(
@@ -16,5 +16,15 @@ it("cachea las páginas públicas sin activar Neon", () => {
     "/ciudades",
     "/ciudades/:path*",
     "/datos",
+  ]);
+});
+
+it("prerenderiza las vistas públicas locales de datos", () => {
+  expect(publicStaticPagePaths).toEqual([
+    "/ciudades",
+    "/ciudades/:slug",
+    "/costo-de-vida",
+    "/seguridad",
+    "/ruido",
   ]);
 });

@@ -4,6 +4,7 @@ import { additionalCities } from "@/config/cities";
 import { MonthlyBudget } from "./monthly-budget";
 
 export const metadata = { title: "Costo de vida y precios en Colombia" };
+export const dynamic = "force-static";
 const decimal = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const cityMapSlugs = new Set<string>(additionalCities.map(({ slug }) => slug));
 

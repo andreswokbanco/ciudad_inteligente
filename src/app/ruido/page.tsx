@@ -7,6 +7,7 @@ import { MunicipalNoiseTable } from "./municipal-noise-table";
 import { NoiseDirectory } from "./noise-directory";
 
 export const metadata = { title: "Ruido ambiental por barrio en Medellín" };
+export const dynamic = "force-static";
 const municipalProfileSlugs = additionalCities.map(({ slug }) => slug)
   .filter((slug) => Object.hasOwn(urbanNoiseExposure, slug));
 
