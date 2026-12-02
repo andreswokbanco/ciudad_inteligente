@@ -156,3 +156,7 @@ Pasaron las siete pruebas focalizadas, ESLint, TypeScript y el build de producci
 ## Transparencia de cobertura territorial
 
 Se revisaron las fuentes y evidencias existentes para no publicar geometrías de barrios o veredas sin cobertura, clasificación y vigencia comprobables. El conjunto DANE–Medellín de 2020 ofrece 21 límites de referencia (16 comunas y 5 corregimientos) bajo CC BY-SA 4.0; la consulta limitada de OSM no acreditó cobertura completa y la alternativa catastral CC BY 4.0 conserva los gaps documentados en `docs/DATA_SOURCES.md`. No se importó geometría nueva. /mapa ahora cuenta los límites disponibles por tipo y señala explícitamente los tipos sin límites publicados; el catálogo, README y limitaciones reflejan el alcance. F2-03/F3-01 siguen bloqueadas para barrios y veredas hasta completar la validación.
+
+## Catálogo público estático
+
+La API pública de `/api/catalog` quedó marcada como estática porque construye únicamente el inventario local incluido en la aplicación. Así puede servirse desde páginas estáticas y CDN sin ejecutar una función por visita, conserva caché de 300 segundos en navegador y 86.400 segundos compartida y no activa Neon ni credenciales. La prueba unitaria verifica tanto el modo estático como los TTL públicos.

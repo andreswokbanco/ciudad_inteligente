@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { buildPublicCatalog } from "../../src/lib/public-catalog";
-import { GET } from "../../src/app/api/catalog/route";
+import { dynamic, GET } from "../../src/app/api/catalog/route";
 
 it("describe los conjuntos públicos disponibles sin credenciales ni Neon", () => {
   const catalog = buildPublicCatalog();
@@ -24,6 +24,7 @@ it("describe los conjuntos públicos disponibles sin credenciales ni Neon", () =
 });
 
 it("entrega el catálogo con caché pública compartida", async () => {
+  expect(dynamic).toBe("force-static");
   const response = GET();
   expect(response.headers.get("Cache-Control")).toBe("public, max-age=300, s-maxage=86400");
   expect(await response.json()).toMatchObject({
