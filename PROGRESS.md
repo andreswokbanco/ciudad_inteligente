@@ -164,3 +164,7 @@ La API pública de `/api/catalog` quedó marcada como estática porque construye
 ## Cobertura del humo público
 
 El smoke de publicación ahora verifica las cabeceras públicas de seguridad y la ausencia de `X-Powered-By` también en `/api/catalog`, además de la página principal y `/api/territories`. Esta comprobación protege que las rutas públicas locales conservan el mismo aislamiento y caché sin requerir Neon ni desplegar una versión de producción.
+
+## Caché compartida de páginas públicas
+
+Las rutas públicas principales conservan caché de navegador por 300 segundos y caché compartida por 86.400 segundos, con revalidación obsoleta por otros 86.400 segundos. Los recursos siguen siendo locales o verifican licencias antes de mostrarse; esta configuración reduce función/transferencia sin consultar Neon ni solicitar claves nuevas. Una prueba de humo verifica la cabecera en inicio, mapa, directorios, comparador, seguridad, ruido, costo de vida, ciudades y datos.
