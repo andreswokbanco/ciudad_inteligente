@@ -29,3 +29,10 @@ it("entrega el catálogo con caché pública compartida", async () => {
     neonRequired: false,
   });
 });
+
+it("no lista CartografiaBase mientras su licencia vectorial siga sin confirmar", () => {
+  const catalog = buildPublicCatalog();
+  expect(catalog.datasets.some((item) =>
+    item.sourceUrl.includes("/servidormapas/rest/services/ServiciosCiudad/CartografiaBase/"),
+  )).toBe(false);
+});
